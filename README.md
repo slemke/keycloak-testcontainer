@@ -75,10 +75,10 @@ const container = await new KeycloakContainer({ tag: '26.0' })
     .start();
 ```
 
-Using the example above a Keycloak container should start with version 26.0 as long as the image with the tag is available on quay.io. If the tag you are using is not available you'll see an error similar to the error below:
+The example above starts Keycloak 26.0. If the tag doesn't exist on quay.io, for example `99.0`, `start()` fails with an error like this:
 
 ```
-Error: (HTTP code 404) unexpected - manifest for quay.io/keycloak/keycloak:26.0 not found: manifest unknown: manifest unknown
+Error: (HTTP code 404) unexpected - manifest for quay.io/keycloak/keycloak:99.0 not found: manifest unknown: manifest unknown
 ```
 
 ### Starting a container with a custom registry
