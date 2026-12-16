@@ -16,12 +16,13 @@ export class StartedKeycloakContainer extends AbstractStartedContainer {
 		this.hostnamePath = hostnamePath;
 	}
 
-	public async getAdminClient(options?: AdminClientOptions) {
-		if (!options) {
-			const path = this.hostnamePath === '/' ? '' : this.hostnamePath;
-			const defaultOptions = { baseUrl: `http://${this.getHost()}:${this.getMappedPort(HTTP_PORT)}${path}` };
-			return await initAdminClient(defaultOptions, this.adminUser);
-		}
-		return await initAdminClient(options, this.adminUser);
+	public async getAdminClient(options: AdminClientOptions = {}) {
+		const baseUrl = options.baseUrl ?? this.getDefaultBaseUrl();
+		return await initAdminClient({ ...options, baseUrl }, this.adminUser);
+	}
+
+	private getDefaultBaseUrl(): string {
+		const path = this.hostnamePath === '/' ? '' : this.hostnamePath;
+		return `http://${this.getHost()}:${this.getMappedPort(HTTP_PORT)}${path}`;
 	}
 }

@@ -292,14 +292,13 @@ The admin client can be customized by passing an options object:
 
 ```js
 const adminClient = await container.getAdminClient({
-    baseUrl: `http://${container.getHost()}:${container.getMappedPort(8080)}`,
     realmName: 'master',
     totp: '123456'
 });
 ```
 
-If you pass an options object, it accepts the following options:
+The admin client accepts the following options:
 
-* `baseUrl` (required): The URL pointing to Keycloak
+* `baseUrl` (optional): The URL pointing to Keycloak (default: the container's mapped HTTP port, see above)
 * `realmName` (optional): The name of the realm (default: `master`)
 * `totp` (optional): one-time password (if required)

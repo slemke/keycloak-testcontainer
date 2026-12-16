@@ -69,19 +69,26 @@ describe('Container', { concurrent: false }, () => {
 		await startedContainer.stop({ timeout: 10000 });
 	});
 
+	it('should be able to use admin client with custom base url', async () => {
+		const startedContainer = await initCustomKeycloakContainer().start();
+		const baseUrl = `http://127.0.0.1:${startedContainer.getMappedPort(8080)}`;
+
+		const client = await startedContainer.getAdminClient({ baseUrl });
+		expect(client.baseUrl).toBe(baseUrl);
+		expect(client.accessToken).toBeDefined();
+		await startedContainer.stop({ timeout: 10000 });
+	});
+
 	it('should be able to use admin client with totp', async () => {
 		const startedContainer = await new KeycloakContainer()
 			.withRealmImport(fileURLToPath(new URL('./fixtures/totp-realm', import.meta.url)))
 			.start();
-		const baseUrl = `http://localhost:${startedContainer.getMappedPort(8080)}`;
 
 		await expect(startedContainer.getAdminClient({
-			baseUrl,
 			realmName: 'totp'
 		})).rejects.toThrow();
 
 		const client = await startedContainer.getAdminClient({
-			baseUrl,
 			realmName: 'totp',
 			totp: generateTotp('keycloak-testcontainer-otp')
 		});
