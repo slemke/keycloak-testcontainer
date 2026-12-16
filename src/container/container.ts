@@ -30,7 +30,7 @@ export class KeycloakContainer extends GenericContainer {
 	}
 
 	public withHostname(hostname: string): this {
-		this.configuration.withHostName(hostname);
+		this.configuration.withHostname(hostname);
 		return this;
 	}
 
@@ -102,15 +102,15 @@ export class KeycloakContainer extends GenericContainer {
 	}
 
 	public override async start(): Promise<StartedKeycloakContainer> {
-		const hostNamePath = this.configuration.getHostNamePath();
-		const endpoint = hostNamePath === '/'
+		const hostnamePath = this.configuration.getHostnamePath();
+		const endpoint = hostnamePath === '/'
 			? '/realms/master'
-			: `${hostNamePath}/realms/master`;
+			: `${hostnamePath}/realms/master`;
 
 		this.withExposedPorts(...this.configuration.getPorts());
 		this.withWaitStrategy(Wait.forHttp(endpoint, this.configuration.getPorts()[0]));
 		this.withCommand(this.configuration.getCommands());
 		this.withEnvironment(this.configuration.getEnvironmentConfiguration());
-		return new StartedKeycloakContainer(await super.start(), this.configuration.getAdminUser(), hostNamePath);
+		return new StartedKeycloakContainer(await super.start(), this.configuration.getAdminUser(), hostnamePath);
 	}
 }

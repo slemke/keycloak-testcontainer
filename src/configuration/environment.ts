@@ -51,7 +51,7 @@ export class EnvironmentBuilder {
 		this.hostnamePath = `/${trimmed}`;
 	}
 
-	public getHostNamePath(): string {
+	public getHostnamePath(): string {
 		return this.hostnamePath;
 	}
 

@@ -19,13 +19,13 @@ export class Configuration {
 		this.environmentBuilder = new EnvironmentBuilder();
 	}
 
-	public withHostName(hostname: string): this {
+	public withHostname(hostname: string): this {
 		this.environmentBuilder.withHostname(hostname);
 		return this;
 	}
 
-	public getHostNamePath(): string {
-		return this.environmentBuilder.getHostNamePath();
+	public getHostnamePath(): string {
+		return this.environmentBuilder.getHostnamePath();
 	}
 
 	public withHealth(): this {

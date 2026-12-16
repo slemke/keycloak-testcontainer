@@ -96,7 +96,7 @@ describe('Environment Builder', () => {
 	])('should normalize hostname path %j to %j', (path, expected) => {
 		const builder = new EnvironmentBuilder();
 		builder.withHostnamePath(path);
-		expect(builder.getHostNamePath()).toBe(expected);
+		expect(builder.getHostnamePath()).toBe(expected);
 		expect(builder.build().KC_HTTP_RELATIVE_PATH).toBe(expected);
 	});
 });
