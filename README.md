@@ -8,7 +8,7 @@ This package adds the ability to start Keycloak as a testcontainer in Node.js.
 npm install keycloak-testcontainer --save-dev
 ```
 
-ES6 import
+ES module import:
 ```js
 import KeycloakContainer from 'keycloak-testcontainer';
 ```
