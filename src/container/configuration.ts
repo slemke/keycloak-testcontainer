@@ -61,6 +61,11 @@ export class Configuration {
 		return this;
 	}
 
+	public withThemeCacheDisabled(): this {
+		this.commandsBuilder.withThemeCacheDisabled();
+		return this;
+	}
+
 	public withAdminUser(adminUser: AdminUser): this {
 		this.adminUser = adminUser;
 		this.environmentBuilder.withAdminUser(adminUser);

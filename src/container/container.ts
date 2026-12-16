@@ -76,6 +76,11 @@ export class KeycloakContainer extends GenericContainer {
 		return this;
 	}
 
+	public withThemeCacheDisabled(): this {
+		this.configuration.withThemeCacheDisabled();
+		return this;
+	}
+
 	public withAdminUser(adminUser: AdminUser): this {
 		this.configuration.withAdminUser(adminUser);
 		return this;

@@ -104,6 +104,18 @@ describe('Container', { concurrent: false }, () => {
 			expect(response.status).toBe(200);
 	});
 
+	it('should be able to run with theme cache disabled', async () => {
+		const startedContainer = await initCustomKeycloakContainer()
+			.withThemeCacheDisabled()
+			.start();
+
+		const response = await axios.get(`http://localhost:${startedContainer.getMappedPort(8080)}/realms/master`, {
+			timeout: 10000
+		});
+		expect(response.status).toBe(200);
+		await startedContainer.stop({ timeout: 10000 });
+	});
+
 	const initCustomKeycloakContainer = (): KeycloakContainer => {
 		return new KeycloakContainer()
 			.withHealth()
