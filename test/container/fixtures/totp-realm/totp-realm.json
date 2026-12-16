@@ -1,0 +1,26 @@
+{
+	"realm": "totp",
+	"enabled": true,
+	"users": [
+		{
+			"username": "admin",
+			"email": "admin@example.com",
+			"emailVerified": true,
+			"firstName": "Admin",
+			"lastName": "User",
+			"enabled": true,
+			"credentials": [
+				{
+					"type": "password",
+					"value": "admin",
+					"temporary": false
+				},
+				{
+					"type": "otp",
+					"secretData": "{\"value\":\"keycloak-testcontainer-otp\"}",
+					"credentialData": "{\"subType\":\"totp\",\"digits\":6,\"counter\":0,\"period\":30,\"algorithm\":\"HmacSHA1\"}"
+				}
+			]
+		}
+	]
+}

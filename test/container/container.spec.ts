@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import axios from 'axios';
+import { createHmac } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import KeycloakContainer, { StartedKeycloakContainer } from '../../src/index.js';
 
 describe('Container', { concurrent: false }, () => {
@@ -67,6 +69,26 @@ describe('Container', { concurrent: false }, () => {
 		await startedContainer.stop({ timeout: 10000 });
 	});
 
+	it('should be able to use admin client with totp', async () => {
+		const startedContainer = await new KeycloakContainer()
+			.withRealmImport(fileURLToPath(new URL('./fixtures/totp-realm', import.meta.url)))
+			.start();
+		const baseUrl = `http://localhost:${startedContainer.getMappedPort(8080)}`;
+
+		await expect(startedContainer.getAdminClient({
+			baseUrl,
+			realmName: 'totp'
+		})).rejects.toThrow();
+
+		const client = await startedContainer.getAdminClient({
+			baseUrl,
+			realmName: 'totp',
+			totp: generateTotp('keycloak-testcontainer-otp')
+		});
+		expect(client.accessToken).toBeDefined();
+		await startedContainer.stop({ timeout: 10000 });
+	});
+
 	it('should be able to run with different management port', async () => {
 		const nonDefaultManagementPort = 9001;
 		const startedContainer = await initCustomKeycloakContainer()
@@ -127,6 +149,16 @@ describe('Container', { concurrent: false }, () => {
 				'impersonation'
 			])
 			.withMetrics();
+	};
+
+	// RFC 6238 TOTP with Keycloak's defaults: HmacSHA1, 6 digits, 30 second period
+	const generateTotp = (secret: string): string => {
+		const counter = Buffer.alloc(8);
+		counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 1000 / 30)));
+		const hmac = createHmac('sha1', Buffer.from(secret, 'utf8')).update(counter).digest();
+		const offset = hmac[hmac.length - 1] & 0xf;
+		const code = (hmac.readUInt32BE(offset) & 0x7fffffff) % 1_000_000;
+		return code.toString().padStart(6, '0');
 	};
 
 	const verifyHealthEndpointAvailability = async (container: StartedKeycloakContainer, port: number) => {
