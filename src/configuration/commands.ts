@@ -18,7 +18,7 @@ export class CommandsBuilder {
 	private shouldImportRealm = false;
 
 	private isHealthEnabled = false;
-	
+
 	private isThemeCacheDisabled = false;
 
 	public withHealth(): this {
@@ -32,7 +32,7 @@ export class CommandsBuilder {
 	}
 
 	public withDatabase(options: DatabaseOptions): this {
-		this.database = options; 
+		this.database = options;
 		return this;
 	}
 
@@ -45,7 +45,7 @@ export class CommandsBuilder {
 		this.features = features;
 		return this;
 	}
-	
+
 	public withThemeCacheDisabled(): this {
 		this.isThemeCacheDisabled = true;
 		return this;

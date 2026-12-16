@@ -5,7 +5,7 @@ export interface AdminUser {
 	password: string;
 }
 
-export const defaultAdminUser = {
+const defaultAdminUser = {
 	username: Keycloak.ADMIN_USER,
 	password: Keycloak.ADMIN_PASSWORD
 };
@@ -18,7 +18,7 @@ export class EnvironmentBuilder {
 
 	private managementPort: number = 9000;
 
-	private managementPath = '/';
+	private managementPath: string | undefined;
 
 	private hostnamePath = '/';
 
@@ -28,6 +28,10 @@ export class EnvironmentBuilder {
 
 	public withAdminUser(adminUser: AdminUser) {
 		this.adminUser = adminUser;
+	}
+
+	public getAdminUser(): AdminUser {
+		return this.adminUser;
 	}
 
 	public withManagementPort(port: number) {
@@ -43,20 +47,21 @@ export class EnvironmentBuilder {
 	}
 
 	public withHostnamePath(path: string) {
-		this.hostnamePath = path;
+		const trimmed = path.replace(/^\/+|\/+$/g, '');
+		this.hostnamePath = `/${trimmed}`;
 	}
 
-	public getHostNamePath(): string {
-		return this.hostnamePath
+	public getHostnamePath(): string {
+		return this.hostnamePath;
 	}
 
 	public build(): { [key: string]: string } {
 		const { username, password } = this.adminUser;
 		return {
-			KEYCLOAK_ADMIN: username,
-			KEYCLOAK_ADMIN_PASSWORD: password,
+			KC_BOOTSTRAP_ADMIN_USERNAME: username,
+			KC_BOOTSTRAP_ADMIN_PASSWORD: password,
 			KC_HTTP_MANAGEMENT_PORT: this.managementPort.toString(),
-			KC_HTTP_MANAGEMENT_RELATIVE_PATH: this.managementPath,
+			...(this.managementPath && { KC_HTTP_MANAGEMENT_RELATIVE_PATH: this.managementPath }),
 			...(this.hostname && { KC_HOSTNAME: this.hostname }),
 			KC_HTTP_RELATIVE_PATH: this.hostnamePath
 		};

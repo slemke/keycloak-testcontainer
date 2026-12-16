@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { CommandsBuilder } from '../../src/configuration/commands';
+import { describe, expect, it } from 'vitest';
+import { CommandsBuilder } from '../../src/configuration/commands.js';
 
 describe('Commands Builder', () => {
 
@@ -71,7 +71,7 @@ describe('Commands Builder', () => {
 			'--import-realm',
 		]);
 	});
-	
+
 	it('should build commands with theme cache disabled', () => {
 		const commandsBuilder = new CommandsBuilder();
 		commandsBuilder.withThemeCacheDisabled();

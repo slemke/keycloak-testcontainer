@@ -1,6 +1,6 @@
 # keycloak-testcontainer
 
-This package adds the ability to start keycloak as a testcontainer in node.js.
+This package adds the ability to start Keycloak as a testcontainer in Node.js.
 
 ## Install
 
@@ -8,7 +8,7 @@ This package adds the ability to start keycloak as a testcontainer in node.js.
 npm install keycloak-testcontainer --save-dev
 ```
 
-ES6 import
+ES module import:
 ```js
 import KeycloakContainer from 'keycloak-testcontainer';
 ```
@@ -26,11 +26,15 @@ for older Keycloak versions.
 
 ## Node Version Support
 
-This package supports node.js version 22 and higher. This package has been build and tested only for lts releases.
+This package supports Node.js version 22 and higher. This package has been built and tested only for LTS releases.
+
+## Using with Jest
+
+This package is ESM-only. To use it with Jest, run Jest 30.5 or higher on Node.js 24.9 or higher with `NODE_OPTIONS=--experimental-vm-modules`.
 
 ## Example
 
-You can start a keycloak container with a few lines of code:
+You can start a Keycloak container with a few lines of code:
 
 ```js
 import KeycloakContainer from 'keycloak-testcontainer';
@@ -60,13 +64,12 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-By default, every container is always a Keycloak in development mode.
-
+Every container always runs Keycloak in development mode.
 
 ### Starting a container with a custom version
 
 You can start the container with a custom version by providing a tag (default: `latest`) to the constructor.
-A list of possible values for the tag can be found on [Keycloaks repository page on quay.io](https://quay.io/repository/keycloak/keycloak?tab=tags).
+A list of possible values for the tag can be found on [Keycloak's repository page on quay.io](https://quay.io/repository/keycloak/keycloak?tab=tags).
 
 ```js
 import KeycloakContainer from 'keycloak-testcontainer';
@@ -75,10 +78,10 @@ const container = await new KeycloakContainer({ tag: '26.0' })
     .start();
 ```
 
-Using the example above a Keycloak container should start with version 26.0 as long as the image with the tag is available on quay.io. If the tag you are using is not available you'll see an error similar to the error below:
+The example above starts Keycloak 26.0. If the tag doesn't exist on quay.io, for example `99.0`, `start()` fails with an error like this:
 
 ```
-Error: (HTTP code 404) unexpected - manifest for quay.io/keycloak/keycloak:26.0 not found: manifest unknown: manifest unknown
+Error: (HTTP code 404) unexpected - manifest for quay.io/keycloak/keycloak:99.0 not found: manifest unknown: manifest unknown
 ```
 
 ### Starting a container with a custom registry
@@ -107,15 +110,15 @@ const container = await new KeycloakContainer({
     .start();
 ```
 
-This would result in the following image being used:  `intern.org/keycloak/keycloak:intern-rc-22`
+This would result in the following image being used: `intern.org/keycloak/keycloak:intern-rc-22`
 
-### Starting a container with Keycloak commands
+### Configuring Keycloak
 
-You can run this testcontainer with a bunch of different commands to obtain different Keycloak functionality. For a deeper explaination and up to date documentation have a look at the [Keycloak guides](https://www.keycloak.org/guides).
+You can run this testcontainer with different configuration options to obtain different Keycloak functionality. For a deeper explanation and up-to-date documentation have a look at the [Keycloak guides](https://www.keycloak.org/guides).
 
-### With metrics
+#### With metrics
 
-To enable Keycloaks metrics endpoint start the container with the following command:
+To enable Keycloak's metrics endpoint start the container with the following command:
 
 ```js
 const container = await new KeycloakContainer()
@@ -123,7 +126,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With features
+#### With features
 
 Keycloak provides different additional or experimental features. A list of the supported features can be found [here](https://www.keycloak.org/server/features#_supported_features). To enable additional features start the container with the following command:
 
@@ -136,9 +139,9 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With disabled features
+#### With disabled features
 
-Keycloak allows to disable certain features. A list of the supported features can be found [here](https://www.keycloak.org/server/features#_supported_features). To disable certain features start the container with the following command:
+Keycloak allows you to disable certain features. A list of the supported features can be found [here](https://www.keycloak.org/server/features#_supported_features). To disable certain features start the container with the following command:
 
 ```js
 const container = await new KeycloakContainer()
@@ -148,7 +151,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With custom admin user
+#### With custom admin user
 
 To start the Keycloak container with a custom admin user start the container with the following command:
 
@@ -161,9 +164,9 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With database
+#### With database
 
-Keycloak runs by default with a h2 database. To run Keycloak with a different database (for example postgres) you can start the container with the following command:
+Keycloak runs by default with an H2 database. To run Keycloak with a different database (for example postgres) you can start the container with the following command:
 
 ```js
 const container = await new KeycloakContainer()
@@ -176,7 +179,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With realm import
+#### With realm import
 
 To start the Keycloak container with a custom realm you can start the container with the following command:
 
@@ -186,7 +189,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With providers
+#### With providers
 
 To add custom providers start the container with the following command:
 
@@ -196,9 +199,9 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With health
+#### With health
 
-To enable Keycloaks health endpoint start the container with the following command:
+To enable Keycloak's health endpoint start the container with the following command:
 
 ```js
 const container = await new KeycloakContainer()
@@ -206,7 +209,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With custom hostname
+#### With custom hostname
 
 To run Keycloak with a custom hostname start the container with the following command:
 
@@ -216,7 +219,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With custom hostname path
+#### With custom hostname path
 
 To run Keycloak with a custom hostname path (default: `/`) start the container with the following command:
 
@@ -226,7 +229,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With management port
+#### With management port
 
 You can change the default management port (`9000`) with the following command:
 
@@ -236,9 +239,9 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With management path
+#### With management path
 
-You can change the default path for the management interface (`/`) with the following command:
+You can change the path for the management interface (default: the hostname path, `/` if none is set) with the following command:
 
 ```js
 const container = await new KeycloakContainer()
@@ -246,7 +249,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With theme caching disabled
+#### With theme caching disabled
 
 To disable theme caching start the container with the following command:
 
@@ -287,20 +290,19 @@ const container = await new KeycloakContainer()
 const adminClient = await container.getAdminClient();
 ```
 
-By default the admin client connects to the container's mapped HTTP port (`http://localhost:<mapped port>`) and authenticates against the `master` realm with the admin credentials of the container. If you changed the admin credentials by using `withAdminUser({ username, password })` the new credentials will be used by the admin client and don't need to be passed as an option.
+By default the admin client connects to the container's mapped HTTP port (`http://<host>:<mapped port>`, including a custom hostname path) and authenticates against the `master` realm with the admin credentials of the container. If you changed the admin credentials by using `withAdminUser({ username, password })` the new credentials will be used by the admin client and don't need to be passed as an option.
 
 The admin client can be customized by passing an options object:
 
 ```js
 const adminClient = await container.getAdminClient({
-    baseUrl: `http://${container.getHost()}:${container.getMappedPort(8080)}`,
     realmName: 'master',
     totp: '123456'
 });
 ```
 
-If you pass an options object, it accepts the following options:
+The admin client accepts the following options:
 
-* `baseUrl` (required): The url pointing to keycloak
+* `baseUrl` (optional): The URL pointing to Keycloak (default: the container's mapped HTTP port, see above)
 * `realmName` (optional): The name of the realm (default: `master`)
 * `totp` (optional): one-time password (if required)

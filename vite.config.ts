@@ -1,10 +1,10 @@
-import { defineConfig } from 'vitest/config'
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  test: {
-    testTimeout: 60000,
-    coverage: {
-      provider: 'v8'
-    }
-  },
+	test: {
+		testTimeout: 60000,
+		coverage: {
+			provider: 'v8'
+		}
+	},
 });

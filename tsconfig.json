@@ -3,7 +3,7 @@
         "target": "es2016",
         "module": "NodeNext",
         "declaration": true,
-        "baseUrl": "./src",
+        "rootDir": "./src",
         "outDir": "./dist",
         "esModuleInterop": true,
         "moduleResolution": "NodeNext",

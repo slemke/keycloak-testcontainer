@@ -4,8 +4,7 @@ import {
 } from '../configuration/commands.js';
 import {
 	AdminUser,
-	EnvironmentBuilder,
-	defaultAdminUser
+	EnvironmentBuilder
 } from '../configuration/environment.js';
 
 export class Configuration {
@@ -15,20 +14,18 @@ export class Configuration {
 
 	private environmentBuilder: EnvironmentBuilder;
 
-	private adminUser: AdminUser = defaultAdminUser;
-
 	constructor() {
 		this.commandsBuilder = new CommandsBuilder();
 		this.environmentBuilder = new EnvironmentBuilder();
 	}
 
-	public withHostName(hostname: string): this {
+	public withHostname(hostname: string): this {
 		this.environmentBuilder.withHostname(hostname);
 		return this;
 	}
 
-	public getHostNamePath(): string {
-		return this.environmentBuilder.getHostNamePath();
+	public getHostnamePath(): string {
+		return this.environmentBuilder.getHostnamePath();
 	}
 
 	public withHealth(): this {
@@ -37,9 +34,9 @@ export class Configuration {
 	}
 
 	public withRealmImport(): this {
-        this.commandsBuilder.withRealmImport();
-        return this;
-    }
+		this.commandsBuilder.withRealmImport();
+		return this;
+	}
 
 	public withDatabase(options: DatabaseOptions): this {
 		this.commandsBuilder.withDatabase(options);
@@ -61,8 +58,12 @@ export class Configuration {
 		return this;
 	}
 
+	public withThemeCacheDisabled(): this {
+		this.commandsBuilder.withThemeCacheDisabled();
+		return this;
+	}
+
 	public withAdminUser(adminUser: AdminUser): this {
-		this.adminUser = adminUser;
 		this.environmentBuilder.withAdminUser(adminUser);
 		return this;
 	}
@@ -86,12 +87,12 @@ export class Configuration {
 		return this.commandsBuilder.build();
 	}
 
-	public getEnvironmentConfiguration(): {[ key: string]: string } {
+	public getEnvironmentConfiguration(): { [key: string]: string } {
 		return this.environmentBuilder.build();
 	}
 
 	public getAdminUser(): AdminUser {
-		return this.adminUser;
+		return this.environmentBuilder.getAdminUser();
 	}
 
 	public getPorts(): number[] {
