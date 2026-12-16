@@ -4,8 +4,7 @@ import {
 } from '../configuration/commands.js';
 import {
 	AdminUser,
-	EnvironmentBuilder,
-	defaultAdminUser
+	EnvironmentBuilder
 } from '../configuration/environment.js';
 
 export class Configuration {
@@ -14,8 +13,6 @@ export class Configuration {
 	private commandsBuilder: CommandsBuilder;
 
 	private environmentBuilder: EnvironmentBuilder;
-
-	private adminUser: AdminUser = defaultAdminUser;
 
 	constructor() {
 		this.commandsBuilder = new CommandsBuilder();
@@ -67,7 +64,6 @@ export class Configuration {
 	}
 
 	public withAdminUser(adminUser: AdminUser): this {
-		this.adminUser = adminUser;
 		this.environmentBuilder.withAdminUser(adminUser);
 		return this;
 	}
@@ -96,7 +92,7 @@ export class Configuration {
 	}
 
 	public getAdminUser(): AdminUser {
-		return this.adminUser;
+		return this.environmentBuilder.getAdminUser();
 	}
 
 	public getPorts(): number[] {

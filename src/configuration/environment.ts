@@ -5,7 +5,7 @@ export interface AdminUser {
 	password: string;
 }
 
-export const defaultAdminUser = {
+const defaultAdminUser = {
 	username: Keycloak.ADMIN_USER,
 	password: Keycloak.ADMIN_PASSWORD
 };
@@ -28,6 +28,10 @@ export class EnvironmentBuilder {
 
 	public withAdminUser(adminUser: AdminUser) {
 		this.adminUser = adminUser;
+	}
+
+	public getAdminUser(): AdminUser {
+		return this.adminUser;
 	}
 
 	public withManagementPort(port: number) {

@@ -25,6 +25,26 @@ describe('Environment Builder', () => {
 		});
 	});
 
+	it('should return default admin user', () => {
+		const builder = new EnvironmentBuilder();
+		expect(builder.getAdminUser()).toStrictEqual({
+			username: 'admin',
+			password: 'admin'
+		});
+	});
+
+	it('should return custom admin user', () => {
+		const builder = new EnvironmentBuilder();
+		builder.withAdminUser({
+			username: 'customAdmin',
+			password: 'customPassword'
+		});
+		expect(builder.getAdminUser()).toStrictEqual({
+			username: 'customAdmin',
+			password: 'customPassword'
+		});
+	});
+
 	it('should build configuration with custom admin user', () => {
 		const builder = new EnvironmentBuilder();
 		builder.withAdminUser({
