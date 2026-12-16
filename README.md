@@ -286,7 +286,7 @@ const container = await new KeycloakContainer()
 const adminClient = await container.getAdminClient();
 ```
 
-By default the admin client connects to the container's mapped HTTP port (`http://localhost:<mapped port>`) and authenticates against the `master` realm with the admin credentials of the container. If you changed the admin credentials by using `withAdminUser({ username, password })` the new credentials will be used by the admin client and don't need to be passed as an option.
+By default the admin client connects to the container's mapped HTTP port (`http://<host>:<mapped port>`, including a custom hostname path) and authenticates against the `master` realm with the admin credentials of the container. If you changed the admin credentials by using `withAdminUser({ username, password })` the new credentials will be used by the admin client and don't need to be passed as an option.
 
 The admin client can be customized by passing an options object:
 

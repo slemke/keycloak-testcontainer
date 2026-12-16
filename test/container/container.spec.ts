@@ -126,6 +126,16 @@ describe('Container', { concurrent: false }, () => {
 			expect(response.status).toBe(200);
 	});
 
+	it('should be able to use admin client with different hostname path', async () => {
+		const startedContainer = await initCustomKeycloakContainer()
+			.withHostnamePath('/auth')
+			.start();
+
+		const client = await startedContainer.getAdminClient();
+		expect(client.accessToken).toBeDefined();
+		await startedContainer.stop({ timeout: 10000 });
+	});
+
 	it('should be able to run with theme cache disabled', async () => {
 		const startedContainer = await initCustomKeycloakContainer()
 			.withThemeCacheDisabled()

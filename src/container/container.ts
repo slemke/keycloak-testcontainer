@@ -111,6 +111,6 @@ export class KeycloakContainer extends GenericContainer {
 		this.withWaitStrategy(Wait.forHttp(endpoint, this.configuration.getPorts()[0]));
 		this.withCommand(this.configuration.getCommands());
 		this.withEnvironment(this.configuration.getEnvironmentConfiguration());
-		return new StartedKeycloakContainer(await super.start(), this.configuration.getAdminUser());
+		return new StartedKeycloakContainer(await super.start(), this.configuration.getAdminUser(), hostNamePath);
 	}
 }
