@@ -237,7 +237,7 @@ const container = await new KeycloakContainer()
 
 #### With management path
 
-You can change the default path for the management interface (`/`) with the following command:
+You can change the path for the management interface (default: the hostname path, `/` if none is set) with the following command:
 
 ```js
 const container = await new KeycloakContainer()

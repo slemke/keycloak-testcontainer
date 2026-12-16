@@ -133,6 +133,25 @@ describe('Container', { concurrent: false }, () => {
 			expect(response.status).toBe(200);
 	});
 
+	it('should inherit management path from hostname path', async () => {
+		const startedContainer = await initCustomKeycloakContainer()
+			.withHostnamePath('/auth')
+			.start();
+
+		await verifyMetricsEndpointAvailability(startedContainer, managementPort, '/auth');
+		await startedContainer.stop({ timeout: 10000 });
+	});
+
+	it('should be able to override inherited management path', async () => {
+		const startedContainer = await initCustomKeycloakContainer()
+			.withHostnamePath('/auth')
+			.withManagementPath('/')
+			.start();
+
+		await verifyMetricsEndpointAvailability(startedContainer, managementPort);
+		await startedContainer.stop({ timeout: 10000 });
+	});
+
 	it('should be able to use admin client with different hostname path', async () => {
 		const startedContainer = await initCustomKeycloakContainer()
 			.withHostnamePath('/auth')

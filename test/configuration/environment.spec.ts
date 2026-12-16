@@ -7,7 +7,6 @@ describe('Environment Builder', () => {
 		KC_BOOTSTRAP_ADMIN_USERNAME: 'admin',
 		KC_BOOTSTRAP_ADMIN_PASSWORD: 'admin',
 		KC_HTTP_MANAGEMENT_PORT: '9000',
-		KC_HTTP_MANAGEMENT_RELATIVE_PATH: '/',
 		KC_HTTP_RELATIVE_PATH: '/'
 	};
 
@@ -54,6 +53,15 @@ describe('Environment Builder', () => {
 		expect(builder.build()).toStrictEqual({
 			...defaultEnvironmentConfiguration,
 			KC_HTTP_MANAGEMENT_RELATIVE_PATH: '/admin'
+		});
+	});
+
+	it('should build configuration with custom hostname path', () => {
+		const builder = new EnvironmentBuilder();
+		builder.withHostnamePath('/auth');
+		expect(builder.build()).toStrictEqual({
+			...defaultEnvironmentConfiguration,
+			KC_HTTP_RELATIVE_PATH: '/auth'
 		});
 	});
 });
