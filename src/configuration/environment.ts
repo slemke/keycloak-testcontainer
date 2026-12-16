@@ -47,7 +47,7 @@ export class EnvironmentBuilder {
 	}
 
 	public getHostNamePath(): string {
-		return this.hostnamePath
+		return this.hostnamePath;
 	}
 
 	public build(): { [key: string]: string } {

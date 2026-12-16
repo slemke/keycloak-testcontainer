@@ -18,7 +18,10 @@ export class StartedKeycloakContainer extends AbstractStartedContainer {
 
 	public async getAdminClient(options: AdminClientOptions = {}) {
 		const baseUrl = options.baseUrl ?? this.getDefaultBaseUrl();
-		return await initAdminClient({ ...options, baseUrl }, this.adminUser);
+		return await initAdminClient({
+			...options,
+			baseUrl
+		}, this.adminUser);
 	}
 
 	private getDefaultBaseUrl(): string {

@@ -19,10 +19,10 @@ describe('Container', { concurrent: false }, () => {
 	it('should init new keycloak container with latest version', () => {
 		const container = new KeycloakContainer();
 		expect(container.getImageName()).toMatchObject({
-			"image": "keycloak/keycloak",
-			"registry": "quay.io",
-			"string": "quay.io/keycloak/keycloak:latest",
-			"tag": "latest"
+			'image': 'keycloak/keycloak',
+			'registry': 'quay.io',
+			'string': 'quay.io/keycloak/keycloak:latest',
+			'tag': 'latest'
 		});
 	});
 
@@ -30,10 +30,10 @@ describe('Container', { concurrent: false }, () => {
 		const container = new KeycloakContainer({ tag: '25' });
 
 		expect(container.getImageName()).toMatchObject({
-			"image": "keycloak/keycloak",
-			"registry": "quay.io",
-			"string": "quay.io/keycloak/keycloak:25",
-			"tag": "25"
+			'image': 'keycloak/keycloak',
+			'registry': 'quay.io',
+			'string': 'quay.io/keycloak/keycloak:25',
+			'tag': '25'
 		});
 	});
 
@@ -43,12 +43,12 @@ describe('Container', { concurrent: false }, () => {
 			tag: 'custom'
 		});
 		expect(container.getImageName()).toMatchObject({
-			"image": "keycloak/keycloak",
-			"registry": "intern.org",
-			"string": "intern.org/keycloak/keycloak:custom",
-			"tag": "custom"
+			'image': 'keycloak/keycloak',
+			'registry': 'intern.org',
+			'string': 'intern.org/keycloak/keycloak:custom',
+			'tag': 'custom'
 		});
-	})
+	});
 
 	it('should be able to use admin client', async () => {
 		const startedContainer = await initCustomKeycloakContainer().start();

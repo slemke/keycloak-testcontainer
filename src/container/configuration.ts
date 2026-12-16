@@ -91,7 +91,7 @@ export class Configuration {
 		return this.commandsBuilder.build();
 	}
 
-	public getEnvironmentConfiguration(): {[ key: string]: string } {
+	public getEnvironmentConfiguration(): { [key: string]: string } {
 		return this.environmentBuilder.build();
 	}
 
