@@ -13,7 +13,7 @@ describe('Container', { concurrent: false }, () => {
 
 		await verifyHealthEndpointAvailability(startedContainer, managementPort);
 		await verifyMetricsEndpointAvailability(startedContainer, managementPort);
-		await startedContainer.stop({ timeout: 10000 });
+		await startedContainer.stop();
 	});
 
 	it('should init new keycloak container with latest version', () => {
@@ -55,7 +55,7 @@ describe('Container', { concurrent: false }, () => {
 
 		const client = await startedContainer.getAdminClient();
 		expect(client.realmName).toBe('master');
-		await startedContainer.stop({ timeout: 10000 });
+		await startedContainer.stop();
 	});
 
 	it('should be able to use admin client with different admin user', async () => {
@@ -66,7 +66,7 @@ describe('Container', { concurrent: false }, () => {
 
 		const client = await startedContainer.getAdminClient();
 		expect(client.realmName).toBe('master');
-		await startedContainer.stop({ timeout: 10000 });
+		await startedContainer.stop();
 	});
 
 	it('should be able to use admin client with custom base url', async () => {
@@ -76,7 +76,7 @@ describe('Container', { concurrent: false }, () => {
 		const client = await startedContainer.getAdminClient({ baseUrl });
 		expect(client.baseUrl).toBe(baseUrl);
 		expect(client.accessToken).toBeDefined();
-		await startedContainer.stop({ timeout: 10000 });
+		await startedContainer.stop();
 	});
 
 	it('should be able to use admin client with totp', async () => {
@@ -93,7 +93,7 @@ describe('Container', { concurrent: false }, () => {
 			totp: generateTotp('keycloak-testcontainer-otp')
 		});
 		expect(client.accessToken).toBeDefined();
-		await startedContainer.stop({ timeout: 10000 });
+		await startedContainer.stop();
 	});
 
 	it('should be able to run with different management port', async () => {
@@ -106,6 +106,7 @@ describe('Container', { concurrent: false }, () => {
 			startedContainer,
 			nonDefaultManagementPort
 		);
+		await startedContainer.stop();
 	});
 
 	it('should be able to run with different management path', async () => {
@@ -119,6 +120,7 @@ describe('Container', { concurrent: false }, () => {
 			managementPort,
 			nonDefaultManagementPath
 		);
+		await startedContainer.stop();
 	});
 
 	it('should be able to run with different hostname path', async () => {
@@ -127,10 +129,11 @@ describe('Container', { concurrent: false }, () => {
 			.withHostnamePath(nonDefaultHostnamePath)
 			.start();
 
-			const response = await axios.get(`http://localhost:${startedContainer.getMappedPort(8080)}/auth`, {
-				timeout: 10000
-			});
-			expect(response.status).toBe(200);
+		const response = await axios.get(`http://localhost:${startedContainer.getMappedPort(8080)}/auth`, {
+			timeout: 10000
+		});
+		expect(response.status).toBe(200);
+		await startedContainer.stop();
 	});
 
 	it('should inherit management path from hostname path', async () => {
@@ -139,7 +142,7 @@ describe('Container', { concurrent: false }, () => {
 			.start();
 
 		await verifyMetricsEndpointAvailability(startedContainer, managementPort, '/auth');
-		await startedContainer.stop({ timeout: 10000 });
+		await startedContainer.stop();
 	});
 
 	it('should be able to override inherited management path', async () => {
@@ -149,7 +152,7 @@ describe('Container', { concurrent: false }, () => {
 			.start();
 
 		await verifyMetricsEndpointAvailability(startedContainer, managementPort);
-		await startedContainer.stop({ timeout: 10000 });
+		await startedContainer.stop();
 	});
 
 	it('should be able to use admin client with different hostname path', async () => {
@@ -159,7 +162,7 @@ describe('Container', { concurrent: false }, () => {
 
 		const client = await startedContainer.getAdminClient();
 		expect(client.accessToken).toBeDefined();
-		await startedContainer.stop({ timeout: 10000 });
+		await startedContainer.stop();
 	});
 
 	it('should be able to run with theme cache disabled', async () => {
@@ -171,7 +174,7 @@ describe('Container', { concurrent: false }, () => {
 			timeout: 10000
 		});
 		expect(response.status).toBe(200);
-		await startedContainer.stop({ timeout: 10000 });
+		await startedContainer.stop();
 	});
 
 	const initCustomKeycloakContainer = (): KeycloakContainer => {
