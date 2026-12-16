@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EnvironmentBuilder } from '../../src/configuration/environment';
+import { EnvironmentBuilder } from '../../src/configuration/environment.js';
 
 describe('Environment Builder', () => {
 

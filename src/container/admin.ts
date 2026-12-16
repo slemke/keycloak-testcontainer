@@ -1,5 +1,5 @@
 import KcAdminClient from '@keycloak/keycloak-admin-client';
-import { AdminUser } from 'configuration/environment.js';
+import { AdminUser } from '../configuration/environment.js';
 
 export interface AdminClientOptions {
 	baseUrl: string

@@ -1,6 +1,6 @@
 import { AbstractStartedContainer, StartedTestContainer } from 'testcontainers';
 import initAdminClient, { AdminClientOptions } from './admin.js';
-import { AdminUser } from 'configuration/environment.js';
+import { AdminUser } from '../configuration/environment.js';
 
 export class StartedKeycloakContainer extends AbstractStartedContainer {
 
