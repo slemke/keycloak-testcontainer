@@ -60,8 +60,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-By default, every container is always a Keycloak in development mode.
-
+Every container always runs Keycloak in development mode.
 
 ### Starting a container with a custom version
 
