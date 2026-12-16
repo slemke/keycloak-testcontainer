@@ -129,7 +129,7 @@ describe('Container', { concurrent: false }, () => {
 			.withHostnamePath(nonDefaultHostnamePath)
 			.start();
 
-		const response = await axios.get(`http://localhost:${startedContainer.getMappedPort(8080)}/auth`, {
+		const response = await axios.get(`http://${startedContainer.getHost()}:${startedContainer.getMappedPort(8080)}/auth`, {
 			timeout: 10000
 		});
 		expect(response.status).toBe(200);
@@ -170,7 +170,7 @@ describe('Container', { concurrent: false }, () => {
 			.withThemeCacheDisabled()
 			.start();
 
-		const response = await axios.get(`http://localhost:${startedContainer.getMappedPort(8080)}/realms/master`, {
+		const response = await axios.get(`http://${startedContainer.getHost()}:${startedContainer.getMappedPort(8080)}/realms/master`, {
 			timeout: 10000
 		});
 		expect(response.status).toBe(200);
@@ -201,7 +201,7 @@ describe('Container', { concurrent: false }, () => {
 	};
 
 	const verifyHealthEndpointAvailability = async (container: StartedKeycloakContainer, port: number) => {
-		const healthResponse = await axios.get(`http://localhost:${container.getMappedPort(port)}/health`, {
+		const healthResponse = await axios.get(`http://${container.getHost()}:${container.getMappedPort(port)}/health`, {
 			timeout: 10000
 		});
 		expect(healthResponse.status).toBe(200);
@@ -209,7 +209,7 @@ describe('Container', { concurrent: false }, () => {
 
 	const verifyMetricsEndpointAvailability = async (container: StartedKeycloakContainer, port: number, path = '/') => {
 		const managementPath = path === '/' ? '/metrics' : `${path}/metrics`;
-		const metricsResponse = await axios.get(`http://localhost:${container.getMappedPort(port)}${managementPath}`, {
+		const metricsResponse = await axios.get(`http://${container.getHost()}:${container.getMappedPort(port)}${managementPath}`, {
 			timeout: 10000
 		});
 		expect(metricsResponse.status).toBe(200);
