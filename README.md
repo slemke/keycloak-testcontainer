@@ -13,7 +13,7 @@ ES6 import
 import KeycloakContainer from 'keycloak-testcontainer';
 ```
 
-Common js import:
+CommonJS import (this package is ESM-only, so `require` needs Node.js 22.12 or higher):
 ```js
 const KeycloakContainer = require('keycloak-testcontainer').default;
 ```
@@ -78,7 +78,7 @@ const container = await new KeycloakContainer({ tag: '26.0' })
 Using the example above a Keycloak container should start with version 26.0 as long as the image with the tag is available on quay.io. If the tag you are using is not available you'll see an error similar to the error below:
 
 ```
-Error: (HTTP code 404) unexpected - manifest for quay.io/keycloak/keycloak:21 not found: manifest unknown: manifest unknown
+Error: (HTTP code 404) unexpected - manifest for quay.io/keycloak/keycloak:26.0 not found: manifest unknown: manifest unknown
 ```
 
 ### Starting a container with a custom registry
@@ -172,7 +172,7 @@ const container = await new KeycloakContainer()
         url: 'your-jdbc-url-here',
         username: 'dbuser',
         password: 'dbpassword'
-    });
+    })
     .start();
 ```
 
@@ -284,17 +284,23 @@ It is possible to obtain an [admin client](https://www.npmjs.com/package/@keyclo
 const container = await new KeycloakContainer()
     .start();
 
-container.getAdminClient({
-    baseUrl: 'http://localhost:8080',
+const adminClient = await container.getAdminClient();
+```
+
+By default the admin client connects to the container's mapped HTTP port (`http://localhost:<mapped port>`) and authenticates against the `master` realm with the admin credentials of the container. If you changed the admin credentials by using `withAdminUser({ username, password })` the new credentials will be used by the admin client and don't need to be passed as an option.
+
+The admin client can be customized by passing an options object:
+
+```js
+const adminClient = await container.getAdminClient({
+    baseUrl: `http://${container.getHost()}:${container.getMappedPort(8080)}`,
     realmName: 'master',
     totp: '123456'
 });
 ```
 
-The admin client can be customized by using an options object. By default the admin client uses `http://localhost:8080` as the base url and the default admin credentials. If you changed the admin credentials by using `withAdminUser(username, password)` the new credentials will be used by the admin client and don't need to be passed as an option.
+If you pass an options object, it accepts the following options:
 
-Currently, the client accepts the following options (all of them are optional):
-
-* `baseUrl`: The url pointing to keycloak
-* `realmName`: The name of the realm (default: `master`)
-* `totp`: optional one-time password (if required)
+* `baseUrl` (required): The url pointing to keycloak
+* `realmName` (optional): The name of the realm (default: `master`)
+* `totp` (optional): one-time password (if required)
