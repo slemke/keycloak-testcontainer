@@ -19,8 +19,28 @@ export default defineConfig([
 			'@stylistic/quotes': ['error', 'single'],
 			'prefer-template': 'error',
 			'@stylistic/template-curly-spacing': ['error', 'never'],
-			'@stylistic/object-property-newline': 'error',
-			'@stylistic/object-curly-spacing': ['error', 'always'],
+			'@stylistic/list-style': ['error', {
+				singleLine: {
+					spacing: 'always'
+				},
+				overrides: {
+					'()': 'off',
+					'[]': 'off',
+					'<>': 'off',
+					ObjectExpression: {
+						singleLine: {
+							spacing: 'always',
+							maxItems: 1
+						}
+					},
+					TSTypeLiteral: {
+						singleLine: {
+							spacing: 'always',
+							maxItems: 1
+						}
+					}
+				}
+			}],
 			'no-console': 'error'
 		}
 	}
