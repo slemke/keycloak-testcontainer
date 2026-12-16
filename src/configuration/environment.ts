@@ -43,7 +43,8 @@ export class EnvironmentBuilder {
 	}
 
 	public withHostnamePath(path: string) {
-		this.hostnamePath = path;
+		const trimmed = path.replace(/^\/+|\/+$/g, '');
+		this.hostnamePath = `/${trimmed}`;
 	}
 
 	public getHostNamePath(): string {

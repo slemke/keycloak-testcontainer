@@ -64,4 +64,19 @@ describe('Environment Builder', () => {
 			KC_HTTP_RELATIVE_PATH: '/auth'
 		});
 	});
+
+	it.each([
+		['/auth/', '/auth'],
+		['auth', '/auth'],
+		['auth/', '/auth'],
+		['//auth//', '/auth'],
+		['/auth/realms', '/auth/realms'],
+		['/', '/'],
+		['', '/']
+	])('should normalize hostname path %j to %j', (path, expected) => {
+		const builder = new EnvironmentBuilder();
+		builder.withHostnamePath(path);
+		expect(builder.getHostNamePath()).toBe(expected);
+		expect(builder.build().KC_HTTP_RELATIVE_PATH).toBe(expected);
+	});
 });
