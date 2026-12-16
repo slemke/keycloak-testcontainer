@@ -4,8 +4,8 @@ import { EnvironmentBuilder } from '../../src/configuration/environment.js';
 describe('Environment Builder', () => {
 
 	const defaultEnvironmentConfiguration = {
-		KEYCLOAK_ADMIN: 'admin',
-		KEYCLOAK_ADMIN_PASSWORD: 'admin',
+		KC_BOOTSTRAP_ADMIN_USERNAME: 'admin',
+		KC_BOOTSTRAP_ADMIN_PASSWORD: 'admin',
 		KC_HTTP_MANAGEMENT_PORT: '9000',
 		KC_HTTP_MANAGEMENT_RELATIVE_PATH: '/',
 		KC_HTTP_RELATIVE_PATH: '/'
@@ -34,8 +34,8 @@ describe('Environment Builder', () => {
 		});
 		expect(builder.build()).toStrictEqual({
 			...defaultEnvironmentConfiguration,
-			KEYCLOAK_ADMIN: 'customAdmin',
-			KEYCLOAK_ADMIN_PASSWORD: 'customPassword'
+			KC_BOOTSTRAP_ADMIN_USERNAME: 'customAdmin',
+			KC_BOOTSTRAP_ADMIN_PASSWORD: 'customPassword'
 		});
 	});
 
