@@ -1,6 +1,6 @@
 # keycloak-testcontainer
 
-This package adds the ability to start keycloak as a testcontainer in node.js.
+This package adds the ability to start Keycloak as a testcontainer in Node.js.
 
 ## Install
 
@@ -26,11 +26,11 @@ for older Keycloak versions.
 
 ## Node Version Support
 
-This package supports node.js version 22 and higher. This package has been build and tested only for lts releases.
+This package supports Node.js version 22 and higher. This package has been built and tested only for LTS releases.
 
 ## Example
 
-You can start a keycloak container with a few lines of code:
+You can start a Keycloak container with a few lines of code:
 
 ```js
 import KeycloakContainer from 'keycloak-testcontainer';
@@ -66,7 +66,7 @@ By default, every container is always a Keycloak in development mode.
 ### Starting a container with a custom version
 
 You can start the container with a custom version by providing a tag (default: `latest`) to the constructor.
-A list of possible values for the tag can be found on [Keycloaks repository page on quay.io](https://quay.io/repository/keycloak/keycloak?tab=tags).
+A list of possible values for the tag can be found on [Keycloak's repository page on quay.io](https://quay.io/repository/keycloak/keycloak?tab=tags).
 
 ```js
 import KeycloakContainer from 'keycloak-testcontainer';
@@ -107,15 +107,15 @@ const container = await new KeycloakContainer({
     .start();
 ```
 
-This would result in the following image being used:  `intern.org/keycloak/keycloak:intern-rc-22`
+This would result in the following image being used: `intern.org/keycloak/keycloak:intern-rc-22`
 
 ### Starting a container with Keycloak commands
 
-You can run this testcontainer with a bunch of different commands to obtain different Keycloak functionality. For a deeper explaination and up to date documentation have a look at the [Keycloak guides](https://www.keycloak.org/guides).
+You can run this testcontainer with a bunch of different commands to obtain different Keycloak functionality. For a deeper explanation and up-to-date documentation have a look at the [Keycloak guides](https://www.keycloak.org/guides).
 
 ### With metrics
 
-To enable Keycloaks metrics endpoint start the container with the following command:
+To enable Keycloak's metrics endpoint start the container with the following command:
 
 ```js
 const container = await new KeycloakContainer()
@@ -138,7 +138,7 @@ const container = await new KeycloakContainer()
 
 ### With disabled features
 
-Keycloak allows to disable certain features. A list of the supported features can be found [here](https://www.keycloak.org/server/features#_supported_features). To disable certain features start the container with the following command:
+Keycloak allows you to disable certain features. A list of the supported features can be found [here](https://www.keycloak.org/server/features#_supported_features). To disable certain features start the container with the following command:
 
 ```js
 const container = await new KeycloakContainer()
@@ -163,7 +163,7 @@ const container = await new KeycloakContainer()
 
 ### With database
 
-Keycloak runs by default with a h2 database. To run Keycloak with a different database (for example postgres) you can start the container with the following command:
+Keycloak runs by default with an H2 database. To run Keycloak with a different database (for example postgres) you can start the container with the following command:
 
 ```js
 const container = await new KeycloakContainer()
@@ -198,7 +198,7 @@ const container = await new KeycloakContainer()
 
 ### With health
 
-To enable Keycloaks health endpoint start the container with the following command:
+To enable Keycloak's health endpoint start the container with the following command:
 
 ```js
 const container = await new KeycloakContainer()
@@ -301,6 +301,6 @@ const adminClient = await container.getAdminClient({
 
 If you pass an options object, it accepts the following options:
 
-* `baseUrl` (required): The url pointing to keycloak
+* `baseUrl` (required): The URL pointing to Keycloak
 * `realmName` (optional): The name of the realm (default: `master`)
 * `totp` (optional): one-time password (if required)
