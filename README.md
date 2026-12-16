@@ -109,11 +109,11 @@ const container = await new KeycloakContainer({
 
 This would result in the following image being used: `intern.org/keycloak/keycloak:intern-rc-22`
 
-### Starting a container with Keycloak commands
+### Configuring Keycloak
 
-You can run this testcontainer with a bunch of different commands to obtain different Keycloak functionality. For a deeper explanation and up-to-date documentation have a look at the [Keycloak guides](https://www.keycloak.org/guides).
+You can run this testcontainer with different configuration options to obtain different Keycloak functionality. For a deeper explanation and up-to-date documentation have a look at the [Keycloak guides](https://www.keycloak.org/guides).
 
-### With metrics
+#### With metrics
 
 To enable Keycloak's metrics endpoint start the container with the following command:
 
@@ -123,7 +123,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With features
+#### With features
 
 Keycloak provides different additional or experimental features. A list of the supported features can be found [here](https://www.keycloak.org/server/features#_supported_features). To enable additional features start the container with the following command:
 
@@ -136,7 +136,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With disabled features
+#### With disabled features
 
 Keycloak allows you to disable certain features. A list of the supported features can be found [here](https://www.keycloak.org/server/features#_supported_features). To disable certain features start the container with the following command:
 
@@ -148,7 +148,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With custom admin user
+#### With custom admin user
 
 To start the Keycloak container with a custom admin user start the container with the following command:
 
@@ -161,7 +161,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With database
+#### With database
 
 Keycloak runs by default with an H2 database. To run Keycloak with a different database (for example postgres) you can start the container with the following command:
 
@@ -176,7 +176,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With realm import
+#### With realm import
 
 To start the Keycloak container with a custom realm you can start the container with the following command:
 
@@ -186,7 +186,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With providers
+#### With providers
 
 To add custom providers start the container with the following command:
 
@@ -196,7 +196,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With health
+#### With health
 
 To enable Keycloak's health endpoint start the container with the following command:
 
@@ -206,7 +206,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With custom hostname
+#### With custom hostname
 
 To run Keycloak with a custom hostname start the container with the following command:
 
@@ -216,7 +216,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With custom hostname path
+#### With custom hostname path
 
 To run Keycloak with a custom hostname path (default: `/`) start the container with the following command:
 
@@ -226,7 +226,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With management port
+#### With management port
 
 You can change the default management port (`9000`) with the following command:
 
@@ -236,7 +236,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With management path
+#### With management path
 
 You can change the default path for the management interface (`/`) with the following command:
 
@@ -246,7 +246,7 @@ const container = await new KeycloakContainer()
     .start();
 ```
 
-### With theme caching disabled
+#### With theme caching disabled
 
 To disable theme caching start the container with the following command:
 
