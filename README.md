@@ -28,6 +28,10 @@ for older Keycloak versions.
 
 This package supports Node.js version 22 and higher. This package has been built and tested only for LTS releases.
 
+## Using with Jest
+
+This package is ESM-only. To use it with Jest, run Jest 30.5 or higher on Node.js 24.9 or higher with `NODE_OPTIONS=--experimental-vm-modules`.
+
 ## Example
 
 You can start a Keycloak container with a few lines of code:
