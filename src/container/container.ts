@@ -8,7 +8,7 @@ import { Keycloak } from '../keycloak.js';
 import { StartedKeycloakContainer } from './started-container.js';
 import { Configuration } from './configuration.js';
 
-interface KeycloakContainerOptions {
+export interface KeycloakContainerOptions {
 	registry?: string
 	tag?: string
 }
