@@ -8,16 +8,16 @@ export interface AdminClientOptions {
 }
 
 export default async function({ baseUrl, realmName = 'master', totp }: AdminClientOptions & { baseUrl: string }, user: AdminUser) {
-    const client = new KcAdminClient({
-        baseUrl,
-        realmName
-    });
-    await client.auth({
-        username: user.username,
-        password: user.password,
-        grantType: 'password',
-        clientId: 'admin-cli',
-        ...(totp && { totp })
-    });
-    return client;
-};
+	const client = new KcAdminClient({
+		baseUrl,
+		realmName
+	});
+	await client.auth({
+		username: user.username,
+		password: user.password,
+		grantType: 'password',
+		clientId: 'admin-cli',
+		...(totp && { totp })
+	});
+	return client;
+}

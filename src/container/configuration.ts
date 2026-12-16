@@ -37,9 +37,9 @@ export class Configuration {
 	}
 
 	public withRealmImport(): this {
-        this.commandsBuilder.withRealmImport();
-        return this;
-    }
+		this.commandsBuilder.withRealmImport();
+		return this;
+	}
 
 	public withDatabase(options: DatabaseOptions): this {
 		this.commandsBuilder.withDatabase(options);

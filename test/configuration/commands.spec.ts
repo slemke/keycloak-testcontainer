@@ -71,7 +71,7 @@ describe('Commands Builder', () => {
 			'--import-realm',
 		]);
 	});
-	
+
 	it('should build commands with theme cache disabled', () => {
 		const commandsBuilder = new CommandsBuilder();
 		commandsBuilder.withThemeCacheDisabled();
